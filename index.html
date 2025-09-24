@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raspadinha Luxo - Sua Sorte em Grande Estilo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="brand-text">Raspadinha Luxo</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Início</a>
+                <a href="#jogos" class="nav-link">Jogos</a>
+                <a href="#premios" class="nav-link">Prêmios</a>
+                <a href="#como-jogar" class="nav-link">Como Jogar</a>
+            </div>
+            <!-- Updated nav actions to include user state -->
+            <div class="nav-actions" id="navActions">
+                <button class="btn btn-outline" onclick="openLoginModal()">Entrar</button>
+                <button class="btn btn-primary" onclick="openRegisterModal()">Cadastrar</button>
+            </div>
+            <!-- User menu when logged in -->
+            <div class="user-menu" id="userMenu" style="display: none;">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Usuário</span>
+                    <span class="user-balance" id="userBalance">R$ 0,00</span>
+                </div>
+                <div class="user-dropdown">
+                    <button class="btn btn-outline" onclick="showUserPanel()">Minha Conta</button>
+                    <button class="btn btn-outline" onclick="logout()">Sair</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-main">Sua Sorte em</span>
+                    <span class="title-accent">Grande Estilo</span>
+                </h1>
+                <p class="hero-description">
+                    Experimente a emoção das raspadinhas premium com prêmios incríveis e design luxuoso. 
+                    Cada cartela é uma nova oportunidade de transformar sua vida.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">R$ 2.5M+</div>
+                        <div class="stat-label">Em Prêmios Pagos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Jogadores Ativos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfação</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-large" onclick="startPlaying()">
+                        Começar a Jogar
+                    </button>
+                    <button class="btn btn-outline btn-large" onclick="scrollToSection('como-jogar')">
+                        Como Funciona
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="scratch-card-preview" id="heroScratchCard">
+                    <canvas id="heroCanvas" width="300" height="200"></canvas>
+                    <div class="card-content">
+                        <div class="card-title">TESOURO DOURADO</div>
+                        <div class="card-prize">R$ 50.000</div>
+                        <div class="card-instruction">Raspe para revelar!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Grid -->
+    <section id="jogos" class="games-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-main">Escolha Sua</span>
+                    <span class="title-accent">Raspadinha</span>
+                </h2>
+                <p class="section-description">
+                    Diferentes valores, diferentes prêmios. Encontre a raspadinha perfeita para você.
+                </p>
+            </div>
+
+            <div class="games-grid" id="gamesGrid">
+                <!-- Games will be populated by JavaScript -->
+            </div>
+
+            <div class="section-footer">
+                <p class="footer-text">Não sabe qual escolher? Comece com nossa recomendação!</p>
+                <button class="btn btn-outline">Ver Recomendações Personalizadas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prize Showcase -->
+    <section id="premios" class="prizes-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-main">Prêmios</span>
+                    <span class="title-accent">Incríveis</span>
+                </h2>
+                <p class="section-description">
+                    Veja os prêmios que nossos jogadores já ganharam e inspire-se!
+                </p>
+            </div>
+
+            <div class="prizes-grid">
+                <div class="prize-card featured">
+                    <div class="prize-icon">👑</div>
+                    <div class="prize-amount">R$ 1.000.000</div>
+                    <div class="prize-label">Prêmio Máximo</div>
+                    <div class="prize-description">O maior prêmio já pago em nossa plataforma</div>
+                </div>
+                <div class="prize-card">
+                    <div class="prize-icon">💎</div>
+                    <div class="prize-amount">R$ 500.000</div>
+                    <div class="prize-label">Prêmio Premium</div>
+                    <div class="prize-description">Ganho na semana passada</div>
+                </div>
+                <div class="prize-card">
+                    <div class="prize-icon">⭐</div>
+                    <div class="prize-amount">R$ 250.000</div>
+                    <div class="prize-label">Prêmio Especial</div>
+                    <div class="prize-description">Mais frequente entre os jogadores</div>
+                </div>
+            </div>
+
+            <div class="winners-table">
+                <h3 class="table-title">Últimos Ganhadores</h3>
+                <div class="table-container">
+                    <table class="winners">
+                        <thead>
+                            <tr>
+                                <th>Jogador</th>
+                                <th>Jogo</th>
+                                <th>Prêmio</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+                        <tbody id="winnersTable">
+                            <!-- Winners will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Play -->
+    <section id="como-jogar" class="how-to-play-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-main">Como</span>
+                    <span class="title-accent">Jogar</span>
+                </h2>
+                <p class="section-description">
+                    É simples e divertido! Siga estes passos para começar sua jornada rumo à fortuna.
+                </p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Escolha sua Raspadinha</h3>
+                        <p class="step-description">Selecione entre nossos jogos premium com diferentes valores e prêmios.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Raspe a Cartela</h3>
+                        <p class="step-description">Use o mouse ou dedo para raspar a área prateada e revelar os símbolos.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Ganhe Prêmios</h3>
+                        <p class="step-description">Combine símbolos iguais e ganhe prêmios instantâneos em dinheiro!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="demo-section">
+                <h3 class="demo-title">Experimente Agora!</h3>
+                <div class="demo-card" id="demoCard">
+                    <canvas id="demoCanvas" width="400" height="250"></canvas>
+                    <div class="demo-content">
+                        <div class="demo-symbols">
+                            <div class="symbol">🍀</div>
+                            <div class="symbol">🍀</div>
+                            <div class="symbol">🍀</div>
+                        </div>
+                        <div class="demo-prize">VOCÊ GANHOU R$ 100!</div>
+                    </div>
+                </div>
+                <p class="demo-instruction">Raspe a área cinza acima para ver como funciona!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <span class="brand-text">Raspadinha Luxo</span>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Jogos</h4>
+                        <a href="#jogos">Todas as Raspadinhas</a>
+                        <a href="#premios">Prêmios</a>
+                        <a href="#como-jogar">Como Jogar</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Suporte</h4>
+                        <a href="#">Central de Ajuda</a>
+                        <a href="#">Contato</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Legal</h4>
+                        <a href="#">Termos de Uso</a>
+                        <a href="#">Privacidade</a>
+                        <a href="#">Jogo Responsável</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Raspadinha Luxo. Todos os direitos reservados.</p>
+                <p class="disclaimer">Jogue com responsabilidade. Proibido para menores de 18 anos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Game Modal -->
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tesouro Dourado</h2>
+                <button class="modal-close" onclick="closeGameModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-purchase-info" id="gamePurchaseInfo">
+                    <div class="game-details">
+                        <div class="game-price-info">
+                            <span>Preço: </span>
+                            <span class="price" id="gamePrice">R$ 5,00</span>
+                        </div>
+                        <div class="user-balance-info">
+                            <span>Seu saldo: </span>
+                            <span class="balance" id="modalUserBalance">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="purchaseGameBtn" onclick="purchaseGame()">
+                        Comprar e Jogar
+                    </button>
+                </div>
+                
+                <div class="game-area" id="gameArea" style="display: none;">
+                    <canvas id="gameCanvas" width="500" height="300"></canvas>
+                    <div class="game-info" id="gameInfo">
+                        <div class="game-symbols" id="gameSymbols">
+                            <!-- Symbols will be generated by JavaScript -->
+                        </div>
+                        <div class="game-result" id="gameResult"></div>
+                    </div>
+                </div>
+                <div class="game-controls" id="gameControls" style="display: none;">
+                    <button class="btn btn-primary" onclick="resetGame()">Nova Cartela</button>
+                    <button class="btn btn-outline" onclick="closeGameModal()">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Entrar na sua conta</h2>
+                <button class="modal-close" onclick="closeLoginModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Senha</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+                        <button type="button" class="btn btn-outline" onclick="openForgotPasswordModal()">Esqueci minha senha</button>
+                    </div>
+                </form>
+                <div class="modal-footer">
+                    <p>Não tem uma conta? <a href="#" onclick="openRegisterModal(); closeLoginModal();">Cadastre-se</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Criar nova conta</h2>
+                <button class="modal-close" onclick="closeRegisterModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="registerName">Nome completo</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Senha</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Confirmar senha</label>
+                        <input type="password" id="registerConfirmPassword" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Criar conta</button>
+                    </div>
+                </form>
+                <div class="modal-footer">
+                    <p>Já tem uma conta? <a href="#" onclick="openLoginModal(); closeRegisterModal();">Faça login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Recuperar senha</h2>
+                <button class="modal-close" onclick="closeForgotPasswordModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="forgotPasswordForm" onsubmit="handleForgotPassword(event)">
+                    <div class="form-group">
+                        <label for="forgotEmail">Email</label>
+                        <input type="email" id="forgotEmail" required>
+                        <small>Enviaremos um link para redefinir sua senha</small>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar link</button>
+                        <button type="button" class="btn btn-outline" onclick="openLoginModal(); closeForgotPasswordModal();">Voltar ao login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Panel Modal -->
+    <div id="userPanelModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Minha Conta</h2>
+                <button class="modal-close" onclick="closeUserPanel()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-panel-tabs">
+                    <button class="tab-btn active" onclick="showTab('profile')">Perfil</button>
+                    <button class="tab-btn" onclick="showTab('balance')">Saldo</button>
+                    <button class="tab-btn" onclick="showTab('history')">Histórico</button>
+                    <button class="tab-btn" onclick="showTab('purchases')">Compras</button>
+                </div>
+                
+                <div id="profileTab" class="tab-content active">
+                    <h3>Informações do Perfil</h3>
+                    <form id="profileForm" onsubmit="updateProfile(event)">
+                        <div class="form-group">
+                            <label for="profileName">Nome</label>
+                            <input type="text" id="profileName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileEmail">Email</label>
+                            <input type="email" id="profileEmail" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Atualizar perfil</button>
+                    </form>
+                </div>
+
+                <div id="balanceTab" class="tab-content">
+                    <h3>Gerenciar Saldo</h3>
+                    <div class="balance-info">
+                        <div class="current-balance">
+                            <span>Saldo atual:</span>
+                            <span class="balance-amount" id="currentBalance">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <form id="addBalanceForm" onsubmit="addBalance(event)">
+                        <div class="form-group">
+                            <label for="addAmount">Adicionar saldo</label>
+                            <select id="addAmount" required>
+                                <option value="">Selecione o valor</option>
+                                <option value="10">R$ 10,00</option>
+                                <option value="25">R$ 25,00</option>
+                                <option value="50">R$ 50,00</option>
+                                <option value="100">R$ 100,00</option>
+                                <option value="200">R$ 200,00</option>
+                                <option value="500">R$ 500,00</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Adicionar saldo</button>
+                    </form>
+                </div>
+
+                <div id="historyTab" class="tab-content">
+                    <h3>Histórico de Jogos</h3>
+                    <div class="history-list" id="gameHistory">
+                        <!-- History will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div id="purchasesTab" class="tab-content">
+                    <h3>Histórico de Compras</h3>
+                    <div class="purchases-list" id="purchaseHistory">
+                        <!-- Purchases will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminPanelModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Painel Administrativo</h2>
+                <button class="modal-close" onclick="closeAdminPanel()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="showAdminTab('games')">Gerenciar Jogos</button>
+                    <button class="tab-btn" onclick="showAdminTab('users')">Usuários</button>
+                    <button class="tab-btn" onclick="showAdminTab('prizes')">Prêmios</button>
+                    <button class="tab-btn" onclick="showAdminTab('stats')">Estatísticas</button>
+                </div>
+
+                <div id="adminGamesTab" class="tab-content active">
+                    <h3>Gerenciar Raspadinhas</h3>
+                    <button class="btn btn-primary" onclick="showAddGameForm()">Adicionar Nova Raspadinha</button>
+                    <div class="admin-games-list" id="adminGamesList">
+                        <!-- Games management will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div id="adminUsersTab" class="tab-content">
+                    <h3>Gerenciar Usuários</h3>
+                    <div class="users-list" id="adminUsersList">
+                        <!-- Users will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div id="adminPrizesTab" class="tab-content">
+                    <h3>Configurar Prêmios</h3>
+                    <div class="prizes-config" id="adminPrizesConfig">
+                        <!-- Prize configuration will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div id="adminStatsTab" class="tab-content">
+                    <h3>Estatísticas da Plataforma</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4>Total de Usuários</h4>
+                            <span class="stat-number" id="totalUsers">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Jogos Realizados</h4>
+                            <span class="stat-number" id="totalGames">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Prêmios Pagos</h4>
+                            <span class="stat-number" id="totalPrizes">R$ 0,00</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Receita Total</h4>
+                            <span class="stat-number" id="totalRevenue">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Saldo</h2>
+                <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-info">
+                    <h3>Valor selecionado: <span id="paymentAmount">R$ 0,00</span></h3>
+                </div>
+                <form id="paymentForm" onsubmit="processPayment(event)">
+                    <div class="form-group">
+                        <label for="cardNumber">Número do cartão</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cardExpiry">Validade</label>
+                            <input type="text" id="cardExpiry" placeholder="MM/AA" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardCvc">CVC</label>
+                            <input type="text" id="cardCvc" placeholder="123" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardName">Nome no cartão</label>
+                        <input type="text" id="cardName" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Processar Pagamento
+                        </button>
+                    </div>
+                </form>
+                <div class="payment-security">
+                    <p>🔒 Pagamento seguro processado via Stripe</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
